@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jantar &amp; Fofoca — Encontro de Senhorinhas no Très Riche</title>
+  <meta name="description" content="Convite para o Jantar &amp; Fofoca — Encontro Anual de Senhorinhas no Très Riche, Maringá. 15 de dezembro às 19h30.">
+  <meta name="theme-color" content="#123467">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:wght@500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:wght@300;400;600&family=Viaoda+Libre&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Envelope / capa -->
+  <div class="envelope" id="envelope" role="dialog" aria-label="Abrir convite">
+    <div class="envelope-card">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <h1 class="envelope-title">
+        <span data-bind="title-line1">Jantar</span>
+        <span class="amp">&amp;</span>
+        <span data-bind="title-line2">Fofoca</span>
+      </h1>
+      <div class="ornament" aria-hidden="true">
+        <span></span>
+        <small>❦</small>
+        <span></span>
+      </div>
+      <p class="envelope-date" data-bind="full-date">14 de março de 2027</p>
+      <p class="envelope-invite">Uma correspondência especial</p>
+      <button type="button" class="btn-open" id="btn-open">Abrir</button>
+    </div>
+  </div>
+
+  <div class="invite-shell" id="invite-shell">
+    <main class="invite-main" id="invite">
+      <!-- Hero — layout Chateau Blue -->
+      <header class="hero reveal">
+        <div class="hero-top">
+          <img class="hero-crest" src="assets/crest.webp" alt="" aria-hidden="true" width="120" height="38">
+          <div class="hero-welcome">
+            <img class="hero-flourish" src="assets/flourish.webp" alt="" aria-hidden="true" width="80" height="40">
+            <p data-bind="tagline">Bem-vindas ao Nosso Encontro</p>
+            <img class="hero-flourish flip" src="assets/flourish.webp" alt="" aria-hidden="true" width="80" height="40">
+          </div>
+          <h1 class="hero-names">
+            <span class="line" data-bind="title-line1">Jantar</span>
+            <span class="amp" aria-hidden="true">&amp;</span>
+            <span class="line" data-bind="title-line2">Fofoca</span>
+          </h1>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img class="cloud cloud-a" src="assets/cloud3.webp" alt="">
+          <img class="cloud cloud-b" src="assets/cloud1.webp" alt="">
+          <img class="cloud cloud-c" src="assets/cloud2.webp" alt="">
+          <img class="scene" src="assets/home.webp" alt="">
+        </div>
+      </header>
+
+      <!-- Carta estilo Lady Whistledown -->
+      <section class="section whistledown reveal" aria-label="Correspondência da cronista">
+        <p class="whistledown-kicker">Da sociedade — edição especial</p>
+        <p class="whistledown-greeting" data-bind="whistledown-greeting">Querido e gentil leitor…</p>
+        <p class="whistledown-body" data-bind="whistledown-body">
+          Corre pela sociedade o rumor mais delicioso da temporada: as senhorinhas se reunirão para um jantar de risoto — e, naturalmente, de fofocas impecavelmente selecionadas.
+        </p>
+        <p class="whistledown-sign" data-bind="whistledown-sign">Com afeto e curiosidade,</p>
+        <p class="whistledown-name" data-bind="whistledown-name">Lady Whistledown</p>
+      </section>
+
+      <img class="divider-art" src="assets/hoa-ngang.webp" alt="" aria-hidden="true">
+
+      <!-- Info -->
+      <section class="section reveal">
+        <img class="bg-floral left" src="assets/hoa.webp" alt="" aria-hidden="true">
+        <h2 class="section-title">Informações do encontro</h2>
+        <p class="muted" data-bind="invite-line" style="max-width:28rem;margin:0 auto 1rem;">
+          Com carinho, convidamos você para o nosso
+        </p>
+        <p style="margin:0;font-family:var(--font-heading);font-size:clamp(1.5rem,4vw,2rem);font-weight:600;" data-bind="year-label">
+          Encontro Anual
+        </p>
+
+        <div class="date-block">
+          <div class="time" data-bind="time">15:00</div>
+          <div class="date-row">
+            <span class="side" data-bind="weekday">SÁBADO</span>
+            <span class="sep" aria-hidden="true">|</span>
+            <span class="day" data-bind="day">14</span>
+            <span class="sep" aria-hidden="true">|</span>
+            <span class="side" data-bind="month">MARÇO</span>
+          </div>
+          <div class="year" data-bind="year">2027</div>
+        </div>
+
+        <p class="venue-line">
+          <strong data-bind="venue-name">Salão das Senhorinhas</strong><br>
+          <span data-bind="venue-address">Rua das Flores, 100 — Centro</span><br>
+          <span data-bind="venue-city">Sua cidade, Brasil</span>
+        </p>
+        <p class="muted" style="margin-top:1.25rem;font-size:0.95rem;">
+          <span data-bind="dress-code">Chic casual — tons claros e confortáveis</span>
+        </p>
+      </section>
+
+      <img class="divider-art" src="assets/hoa-ngang.webp" alt="" aria-hidden="true">
+
+      <!-- Cardápio -->
+      <section class="section reveal" id="cardapio">
+        <img class="bg-floral left" src="assets/hoa.webp" alt="" aria-hidden="true">
+        <h2 class="section-title" data-bind="menu-title">Cardápio — Terça do Risoto</h2>
+        <p class="menu-promo" data-bind="menu-promo">Compre 1, leve 2 · Jantar das 18h às 23h</p>
+        <p class="muted" style="max-width:26rem;margin:0.5rem auto 1.25rem;" data-bind="menu-note">
+          Escolha o seu risoto favorito na hora do jantar.
+        </p>
+        <ul class="menu-list" id="menu-list"></ul>
+        <figure class="menu-flyer">
+          <img src="assets/tres-riche-risoto.jpg" alt="Promoção Terça do Risoto no Très Riche">
+        </figure>
+      </section>
+
+      <img class="divider-art" src="assets/hoa-ngang.webp" alt="" aria-hidden="true">
+
+      <!-- Momentos -->
+      <section class="section section-tight reveal">
+        <img class="bg-floral left" src="assets/hoa.webp" alt="" aria-hidden="true">
+        <h2 class="section-title">Nossos momentos</h2>
+        <p class="muted" style="max-width:26rem;margin:0 auto 1.5rem;">
+          Anos de amizade, um jantar especial e conversas que não acabam. Este é o nosso ritual anual.
+        </p>
+        <div class="collage">
+          <figure class="collage-item collage-tall">
+            <img src="assets/momentos/01.png" alt="Senhorinhas no café com bolo" loading="lazy">
+          </figure>
+          <figure class="collage-item">
+            <img src="assets/momentos/02.png" alt="Trio de senhorinhas no espelho" loading="lazy">
+          </figure>
+          <figure class="collage-item">
+            <img src="assets/momentos/04.png" alt="Senhorinhas juntas na loja" loading="lazy">
+          </figure>
+          <figure class="collage-item collage-wide">
+            <img src="assets/momentos/03.png" alt="Senhorinhas no jantar" loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <img class="divider-art" src="assets/hoa-ngang.webp" alt="" aria-hidden="true">
+
+      <!-- Local + countdown + RSVP -->
+      <section class="section reveal">
+        <img class="bg-floral right" src="assets/hoa.webp" alt="" aria-hidden="true">
+        <h2 class="section-title">Onde nos encontramos</h2>
+        <p class="muted" style="max-width:26rem;margin:0 auto;">
+          Venha jantar conosco em:
+        </p>
+        <p class="venue-line" style="margin-top:1rem;">
+          <strong data-bind="venue-name">Très Riche Restaurante &amp; Gelateria</strong><br>
+          <span data-bind="venue-address">Av. Pres. Juscelino K. de Oliveira, 1187 — Zona 02</span><br>
+          <span data-bind="venue-city">Maringá - PR, 87010-440</span>
+        </p>
+        <p style="margin:1rem 0 0;">
+          <a class="link-calendar" id="maps-link" href="#" target="_blank" rel="noopener noreferrer">Como chegar</a>
+        </p>
+
+        <div class="countdown">
+          <p class="countdown-label">Contagem regressiva</p>
+          <div class="countdown-values" id="countdown" aria-live="polite">
+            <div class="countdown-unit"><strong data-unit="days">0</strong><span>dias</span></div>
+            <div class="countdown-unit"><strong data-unit="hours">0</strong><span>horas</span></div>
+            <div class="countdown-unit"><strong data-unit="mins">0</strong><span>min</span></div>
+            <div class="countdown-unit"><strong data-unit="secs">0</strong><span>seg</span></div>
+          </div>
+        </div>
+
+        <div class="calendar-wrap" id="calendar" aria-label="Calendário do evento"></div>
+
+        <div class="actions">
+          <a class="link-calendar" id="add-calendar" href="#" target="_blank" rel="noopener noreferrer">
+            Adicionar ao calendário
+          </a>
+          <a class="btn-primary shine" id="btn-rsvp" href="#confirmacao">Confirmar presença</a>
+        </div>
+
+        <img class="banquet-art" src="assets/ban-tiec.webp" alt="" aria-hidden="true">
+      </section>
+
+      <!-- Agenda -->
+      <section class="section reveal">
+        <h2 class="section-title">Programação do jantar</h2>
+        <ol class="timeline" id="schedule"></ol>
+      </section>
+
+      <!-- Confirmação de presença -->
+      <section class="section guestbook reveal" id="confirmacao">
+        <h2 class="section-title">Confirmação de presença</h2>
+        <p class="muted" style="max-width:28rem;margin:0 auto 1.25rem;font-style:italic;">
+          Querido e gentil leitor, diga-me: terá a bondade de honrar este jantar com sua presença?
+        </p>
+        <form class="wish-form" id="rsvp-form">
+          <fieldset class="rsvp-options">
+            <legend>A resposta, por favor</legend>
+            <label class="rsvp-choice">
+              <input type="radio" name="answer" value="yes" required checked>
+              <span>Sim — aceito com o maior prazer</span>
+            </label>
+            <label class="rsvp-choice">
+              <input type="radio" name="answer" value="no">
+              <span>Não — lamento declinar o convite</span>
+            </label>
+          </fieldset>
+          <button type="submit" class="btn-primary" style="margin-top:0.75rem;">Enviar resposta</button>
+        </form>
+        <p id="rsvp-feedback" class="muted" style="margin-top:1.25rem;display:none;font-style:italic;" role="status"></p>
+      </section>
+
+      <p class="footer">Com jantar, carinho &amp; muita fofoca</p>
+    </main>
+  </div>
+
+  <button type="button" class="music-btn" id="music-btn" aria-label="Tocar música" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+      <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+    </svg>
+  </button>
+  <audio id="bg-music" loop preload="none" src=""></audio>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
