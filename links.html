@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Links — Jantar &amp; Fofoca</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .links-page {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+      color: #123467;
+      font-family: "Lora", "Times New Roman", serif;
+    }
+    .links-page h1 {
+      font-family: "Viaoda Libre", "EB Garamond", cursive;
+      font-weight: 400;
+      font-size: 2rem;
+      text-align: center;
+    }
+    .links-page p {
+      text-align: center;
+      opacity: 0.8;
+    }
+    .links-page ul {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .links-page li a {
+      display: block;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(18, 52, 103, 0.2);
+      border-radius: 10px;
+      color: #123467;
+      text-decoration: none;
+      background: #fff;
+    }
+    .links-page li a:hover {
+      border-color: #123467;
+    }
+    .links-page small {
+      display: block;
+      margin-top: 0.35rem;
+      opacity: 0.65;
+      word-break: break-all;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body style="background:#f7f9fc;">
+  <div class="links-page">
+    <h1>Correspondências</h1>
+    <p>Links personalizados de cada Lady</p>
+    <ul id="lady-links"></ul>
+  </div>
+  <script src="js/config.js"></script>
+  <script>
+    const list = document.getElementById("lady-links");
+    const base = location.origin + location.pathname.replace(/links\.html$/, "");
+    (window.EVENT?.ladies || []).forEach((lady) => {
+      const href = `${base}?lady=${encodeURIComponent(lady.slug)}`;
+      const li = document.createElement("li");
+      li.innerHTML = `<a href="${href}" target="_blank" rel="noopener"><strong>${lady.title}</strong><small>${href}</small></a>`;
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>

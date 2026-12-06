@@ -600,6 +600,27 @@ textarea {
   color: var(--ink-mute);
 }
 
+.guest-summons {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.guest-summons[hidden],
+.rsvp-guest[hidden] {
+  display: none;
+}
+
+.rsvp-guest {
+  margin: 0 auto 1rem;
+  max-width: 28rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.5vw, 1.5rem);
+  color: var(--ink);
+}
+
 .whistledown-greeting {
   margin: 0 0 1rem;
   font-family: var(--font-script);

@@ -38,6 +38,10 @@
     if (binds[key] != null) el.textContent = binds[key];
   });
 
+  /* ---- Convite personalizado (?lady=andressa) ---- */
+  const guest = resolveGuest(event.ladies || []);
+  personalizeForGuest(guest);
+
   /* ---- Schedule ---- */
   const scheduleEl = $("#schedule");
   if (scheduleEl && event.schedule?.length) {
@@ -143,56 +147,98 @@
   /* ---- Confirmação de presença ---- */
   const form = $("#rsvp-form");
   const feedback = $("#rsvp-feedback");
-  const STORAGE_KEY = "jantar-fofoca-rsvp";
+  const submitBtn = $("#rsvp-submit");
+  const STORAGE_KEY = guest
+    ? `jantar-fofoca-rsvp:${guest.slug}`
+    : "jantar-fofoca-rsvp";
 
   const answerLabels = {
-    yes: "Recebido com satisfação. Sua presença enobrecerá a mesa — até o jantar.",
-    no: "Que pena tão delicada. Sentiremos sua ausência… até a próxima temporada.",
+    yes: (title) =>
+      `Recebido com satisfação, ${title}. Sua presença enobrecerá a mesa — até o jantar.`,
+    no: (title) =>
+      `Que pena tão delicada, ${title}. Sentiremos sua ausência… até a próxima temporada.`,
   };
 
   function showSavedRsvp() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (!saved?.answer || !feedback) return;
+      const title = saved.lady || guest?.title || "gentil leitor";
+      const fn = answerLabels[saved.answer];
       feedback.style.display = "block";
-      feedback.textContent = answerLabels[saved.answer] || "Recebido com gratidão.";
+      feedback.textContent = fn ? fn(title) : "Recebido com gratidão.";
+      if (form) form.hidden = true;
     } catch {
       /* ignore */
     }
   }
 
-  form?.addEventListener("submit", (e) => {
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (!guest) {
+      if (feedback) {
+        feedback.style.display = "block";
+        feedback.textContent =
+          "Esta correspondência precisa do link personalizado da Lady (ex.: ?lady=andressa).";
+      }
+      return;
+    }
+
     const data = new FormData(form);
     const answer = String(data.get("answer") || "");
     if (!answer) return;
 
-    // Nome virá do convite personalizado (query/link) quando o sistema estiver pronto
-    const guestName =
-      new URLSearchParams(location.search).get("nome") ||
-      new URLSearchParams(location.search).get("name") ||
-      "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando…";
+    }
+
+    const payload = {
+      lady: guest.title,
+      slug: guest.slug,
+      answer,
+      userAgent: navigator.userAgent,
+      at: new Date().toISOString(),
+    };
+
+    let sent = false;
+    if (event.googleScriptUrl) {
+      try {
+        await fetch(event.googleScriptUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        sent = true;
+      } catch {
+        sent = false;
+      }
+    }
 
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ answer, name: guestName, at: Date.now() })
+      JSON.stringify({ answer, lady: guest.title, slug: guest.slug, at: Date.now(), sent })
     );
 
     if (feedback) {
       feedback.style.display = "block";
-      feedback.textContent = answerLabels[answer] || "Recebido com gratidão.";
+      const fn = answerLabels[answer];
+      let msg = fn ? fn(guest.title) : "Recebido com gratidão.";
+      if (!event.googleScriptUrl) {
+        msg +=
+          " (Ainda falta configurar o Google Script — a resposta ficou só neste aparelho.)";
+      } else if (!sent) {
+        msg += " (Houve uma falha ao registrar na planilha; tente novamente.)";
+      }
+      feedback.textContent = msg;
     }
 
-    if (event.rsvpWhatsApp) {
-      const status =
-        answer === "yes"
-          ? "aceito com o maior prazer o convite"
-          : "lamento declinar o convite";
-      const who = guestName ? `${guestName} ` : "";
-      const msg = encodeURIComponent(
-        `Querida cronista, ${who}${status} para o ${event.title} (${event.day}/${event.month}/${event.year}).`
-      );
-      window.open(`https://wa.me/${event.rsvpWhatsApp}?text=${msg}`, "_blank");
+    if (sent && form) form.hidden = true;
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Enviar resposta";
     }
   });
 
@@ -221,6 +267,64 @@
   });
 
   /* ---- Helpers ---- */
+  function resolveGuest(ladies) {
+    const params = new URLSearchParams(location.search);
+    const slug = (params.get("lady") || params.get("nome") || params.get("name") || "")
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, "-");
+    if (!slug) return null;
+    return (
+      ladies.find((l) => l.slug === slug) ||
+      ladies.find(
+        (l) =>
+          l.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") ===
+          slug.replace(/-/g, " ")
+      ) ||
+      null
+    );
+  }
+
+  function personalizeForGuest(lady) {
+    if (!lady) return;
+
+    const summons = $("#guest-summons");
+    if (summons) {
+      summons.hidden = false;
+      summons.textContent = `Convocação oficial — ${lady.title}`;
+    }
+
+    const greeting = $("#whistledown-greeting");
+    if (greeting) {
+      greeting.textContent = `Querida e gentil ${lady.title}…`;
+    }
+
+    const body = $("#whistledown-body");
+    if (body) {
+      body.textContent = `Corre pela sociedade o rumor mais delicioso da temporada: as senhorinhas se reunirão para um jantar de risoto — e, naturalmente, de fofocas impecavelmente selecionadas. Esta cronista, sempre bem informada, tem a honra de convocar especialmente ${lady.title}. Compareça. Observe. E, acima de tudo… digira com elegância.`;
+    }
+
+    const prompt = $("#rsvp-prompt");
+    if (prompt) {
+      prompt.textContent = `${lady.title}, diga-me: terá a bondade de honrar este jantar com sua presença?`;
+    }
+
+    const rsvpGuest = $("#rsvp-guest");
+    if (rsvpGuest) {
+      rsvpGuest.hidden = false;
+      rsvpGuest.textContent = lady.title;
+    }
+
+    document.title = `${lady.title} — ${event.title}`;
+
+    const envelopeInvite = $(".envelope-invite");
+    if (envelopeInvite) {
+      envelopeInvite.textContent = `Correspondência para ${lady.title}`;
+    }
+  }
+
   function splitTitle(title) {
     if (title.includes("&")) {
       const [a, b] = title.split("&").map((s) => s.trim());

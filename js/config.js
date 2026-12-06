@@ -10,6 +10,18 @@ window.EVENT = {
     "Corre pela sociedade o rumor mais delicioso da temporada: as senhorinhas se reunirão para um jantar de risoto — e, naturalmente, de fofocas impecavelmente selecionadas. Esta cronista, sempre bem informada, tem a honra de revelar que o encontro anual está marcado. Compareçam. Observem. E, acima de tudo… digeram com elegância.",
   whistledownSign: "Com afeto e curiosidade,",
   whistledownName: "Lady Whistledown",
+  /**
+   * Cole aqui a URL do Apps Script (Implantar → App da Web).
+   * Guia: google-apps-script/README.md
+   */
+  googleScriptUrl:
+    "https://script.google.com/macros/s/AKfycbySZIPchAww5Efg1iLNLJO4A4gxoVGp2Ee4PCjy5Xj1hVmazp06mvg41IlDlm6HDY9G/exec",
+  ladies: [
+    { slug: "andressa", name: "Andressa", title: "Lady Andressa" },
+    { slug: "maria-alice", name: "Maria Alice", title: "Lady Maria Alice" },
+    { slug: "ana-paula", name: "Ana Paula", title: "Lady Ana Paula" },
+    { slug: "karla", name: "Karla", title: "Lady Karla" },
+  ],
   // 15/12/2026 — terça-feira (Terça do Risoto)
   dateISO: "2026-12-15T19:30:00-03:00",
   timeDisplay: "19:30",

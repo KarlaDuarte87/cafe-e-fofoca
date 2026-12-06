@@ -17,7 +17,16 @@ Tudo fica em `js/config.js`:
 - data/hora (`dateISO`, `timeDisplay`, dia/mês/ano)
 - local e endereço
 - programação (`schedule`)
-- WhatsApp do RSVP (`rsvpWhatsApp`, só números com DDI)
+- ladies + `googleScriptUrl` (confirmações na planilha)
+
+## Links personalizados
+
+- `/?lady=andressa` → Lady Andressa
+- `/?lady=maria-alice` → Lady Maria Alice
+- `/?lady=ana-paula` → Lady Ana Paula
+- `/?lady=karla` → Lady Karla
+
+Lista: `links.html` · Google Script: `google-apps-script/README.md`
 
 ## Estrutura
 

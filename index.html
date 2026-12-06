@@ -64,8 +64,9 @@
       <!-- Carta estilo Lady Whistledown -->
       <section class="section whistledown reveal" aria-label="Correspondência da cronista">
         <p class="whistledown-kicker">Da sociedade — edição especial</p>
-        <p class="whistledown-greeting" data-bind="whistledown-greeting">Querido e gentil leitor…</p>
-        <p class="whistledown-body" data-bind="whistledown-body">
+        <p class="guest-summons" id="guest-summons" hidden></p>
+        <p class="whistledown-greeting" id="whistledown-greeting" data-bind="whistledown-greeting">Querido e gentil leitor…</p>
+        <p class="whistledown-body" id="whistledown-body" data-bind="whistledown-body">
           Corre pela sociedade o rumor mais delicioso da temporada: as senhorinhas se reunirão para um jantar de risoto — e, naturalmente, de fofocas impecavelmente selecionadas.
         </p>
         <p class="whistledown-sign" data-bind="whistledown-sign">Com afeto e curiosidade,</p>
@@ -197,9 +198,10 @@
       <!-- Confirmação de presença -->
       <section class="section guestbook reveal" id="confirmacao">
         <h2 class="section-title">Confirmação de presença</h2>
-        <p class="muted" style="max-width:28rem;margin:0 auto 1.25rem;font-style:italic;">
+        <p class="muted" id="rsvp-prompt" style="max-width:28rem;margin:0 auto 1.25rem;font-style:italic;">
           Querido e gentil leitor, diga-me: terá a bondade de honrar este jantar com sua presença?
         </p>
+        <p class="rsvp-guest" id="rsvp-guest" hidden></p>
         <form class="wish-form" id="rsvp-form">
           <fieldset class="rsvp-options">
             <legend>A resposta, por favor</legend>
@@ -212,7 +214,7 @@
               <span>Não — lamento declinar o convite</span>
             </label>
           </fieldset>
-          <button type="submit" class="btn-primary" style="margin-top:0.75rem;">Enviar resposta</button>
+          <button type="submit" class="btn-primary" id="rsvp-submit" style="margin-top:0.75rem;">Enviar resposta</button>
         </form>
         <p id="rsvp-feedback" class="muted" style="margin-top:1.25rem;display:none;font-style:italic;" role="status"></p>
       </section>
