@@ -202,17 +202,34 @@
     };
 
     let sent = false;
+    let sendError = "";
     if (event.googleScriptUrl) {
       try {
-        await fetch(event.googleScriptUrl, {
-          method: "POST",
+        // GET é mais confiável com Apps Script (POST costuma cair em "Acesso negado")
+        const url = new URL(event.googleScriptUrl);
+        url.searchParams.set("lady", payload.lady);
+        url.searchParams.set("answer", payload.answer);
+        url.searchParams.set("slug", payload.slug);
+        url.searchParams.set("ua", String(payload.userAgent || "").slice(0, 120));
+
+        const res = await fetch(url.toString(), {
+          method: "GET",
           redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload),
         });
-        sent = true;
-      } catch {
-        sent = false;
+        const text = await res.text();
+        if (!res.ok || /acesso negado|precisa ter acesso/i.test(text)) {
+          sendError = "O Google Script ainda está com acesso restrito.";
+        } else {
+          try {
+            const parsed = JSON.parse(text);
+            sent = !!parsed.ok;
+            if (!sent) sendError = parsed.error || "Falha ao gravar na planilha.";
+          } catch {
+            sendError = "Resposta inválida do Google Script. Reimplante o código.";
+          }
+        }
+      } catch (err) {
+        sendError = String(err?.message || err);
       }
     }
 
@@ -229,7 +246,7 @@
         msg +=
           " (Ainda falta configurar o Google Script — a resposta ficou só neste aparelho.)";
       } else if (!sent) {
-        msg += " (Houve uma falha ao registrar na planilha; tente novamente.)";
+        msg += ` (${sendError || "Houve uma falha ao registrar na planilha; tente novamente."})`;
       }
       feedback.textContent = msg;
     }
