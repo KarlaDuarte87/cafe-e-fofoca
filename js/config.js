@@ -22,11 +22,11 @@ window.EVENT = {
     { slug: "ana-paula", name: "Ana Paula", title: "Lady Ana Paula" },
     { slug: "karla", name: "Karla", title: "Lady Karla" },
   ],
-  // 15/12/2026 — terça-feira (Terça do Risoto)
-  dateISO: "2026-12-15T19:30:00-03:00",
+  // 22/12/2026 — terça-feira (Terça do Risoto)
+  dateISO: "2026-12-22T19:30:00-03:00",
   timeDisplay: "19:30",
   weekday: "TERÇA",
-  day: "15",
+  day: "22",
   month: "DEZEMBRO",
   year: "2026",
   venueName: "Très Riche Restaurante & Gelateria",
