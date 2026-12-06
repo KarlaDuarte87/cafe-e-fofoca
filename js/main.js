@@ -92,16 +92,109 @@
     cal.href = `https://www.google.com/calendar/render?${params.toString()}`;
   }
 
-  /* ---- Envelope open ---- */
+  /* ---- Envelope open (estilo plataforma-casamento) ---- */
   const envelope = $("#envelope");
   const openBtn = $("#btn-open");
+  const fabs = $("#invite-fabs");
   const musicBtn = $("#music-btn");
+  const scrollBtn = $("#scroll-btn");
+  const audio = $("#bg-music");
+  let opening = false;
+  let autoScroll = false;
+  let autoScrollId = 0;
+  let ignoreScrollUntil = 0;
+  document.documentElement.classList.add("scroll-smooth");
   document.body.classList.add("is-sealed");
+
+  function setMusicUi(on) {
+    musicBtn?.setAttribute("aria-pressed", on ? "true" : "false");
+    musicBtn?.setAttribute("aria-label", on ? "Desligar música" : "Ligar música");
+    const iconOn = musicBtn?.querySelector(".fab-icon-on");
+    const iconOff = musicBtn?.querySelector(".fab-icon-off");
+    if (iconOn) iconOn.hidden = !on;
+    if (iconOff) iconOff.hidden = on;
+  }
+
+  function setScrollUi(on) {
+    scrollBtn?.setAttribute("aria-pressed", on ? "true" : "false");
+    scrollBtn?.setAttribute(
+      "aria-label",
+      on ? "Desligar auto rolagem" : "Ligar auto rolagem"
+    );
+  }
+
+  async function playMusic() {
+    if (!audio) return;
+    try {
+      await audio.play();
+      setMusicUi(true);
+    } catch {
+      setMusicUi(false);
+    }
+  }
+
+  function startAutoScroll() {
+    if (autoScrollId) window.clearInterval(autoScrollId);
+    autoScroll = true;
+    setScrollUi(true);
+    document.documentElement.classList.remove("scroll-smooth");
+    autoScrollId = window.setInterval(() => {
+      const el = document.scrollingElement ?? document.documentElement;
+      const max = el.scrollHeight - el.clientHeight;
+      if (max <= 2) return;
+      if (el.scrollTop >= max - 2) {
+        stopAutoScroll();
+        return;
+      }
+      el.scrollTop += 1;
+    }, 20);
+  }
+
+  function stopAutoScroll() {
+    autoScroll = false;
+    setScrollUi(false);
+    if (autoScrollId) {
+      window.clearInterval(autoScrollId);
+      autoScrollId = 0;
+    }
+    document.documentElement.classList.add("scroll-smooth");
+  }
+
+  function toggleAutoScroll() {
+    if (autoScroll) {
+      stopAutoScroll();
+      return;
+    }
+    ignoreScrollUntil = Date.now() + 800;
+    startAutoScroll();
+  }
+
+  function onUserScrollIntent() {
+    if (!autoScroll) return;
+    if (Date.now() < ignoreScrollUntil) return;
+    stopAutoScroll();
+  }
+
+  window.addEventListener("wheel", onUserScrollIntent, { passive: true });
+  window.addEventListener("touchmove", onUserScrollIntent, { passive: true });
+  scrollBtn?.addEventListener("click", toggleAutoScroll);
+
   openBtn?.addEventListener("click", () => {
-    envelope?.classList.add("is-open");
-    document.body.classList.remove("is-sealed");
-    if (musicBtn) musicBtn.hidden = false;
-    setTimeout(() => envelope?.setAttribute("hidden", ""), 600);
+    if (opening || envelope?.hidden) return;
+    opening = true;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    envelope?.classList.add("is-opening");
+    void playMusic();
+    window.setTimeout(() => {
+      document.body.classList.remove("is-sealed");
+      if (fabs) fabs.hidden = false;
+      envelope?.setAttribute("hidden", "");
+      $$(".reveal").slice(0, 1).forEach((el) => el.classList.add("is-visible"));
+      if (!reduce) {
+        ignoreScrollUntil = Date.now() + 800;
+        startAutoScroll();
+      }
+    }, reduce ? 280 : 1450);
   });
 
   /* ---- Countdown ---- */
@@ -139,10 +232,6 @@
     { threshold: 0.12 }
   );
   $$(".reveal").forEach((el) => io.observe(el));
-  // Hero visible after open
-  openBtn?.addEventListener("click", () => {
-    $$(".reveal").slice(0, 1).forEach((el) => el.classList.add("is-visible"));
-  });
 
   /* ---- Confirmação de presença ---- */
   const form = $("#rsvp-form");
@@ -261,25 +350,18 @@
 
   showSavedRsvp();
 
-  /* ---- Music toggle (adicione um MP3 em assets/musica.mp3 se quiser) ---- */
-  const audio = $("#bg-music");
-  if (audio && !audio.getAttribute("src")) {
-    audio.src = "assets/musica.mp3";
-  }
+  /* ---- Music toggle ---- */
   musicBtn?.addEventListener("click", async () => {
     if (!audio) return;
     try {
       if (audio.paused) {
-        await audio.play();
-        musicBtn.setAttribute("aria-pressed", "true");
-        musicBtn.setAttribute("aria-label", "Pausar música");
+        await playMusic();
       } else {
         audio.pause();
-        musicBtn.setAttribute("aria-pressed", "false");
-        musicBtn.setAttribute("aria-label", "Tocar música");
+        setMusicUi(false);
       }
     } catch {
-      // Sem arquivo de áudio ou autoplay bloqueado — botão fica só visual
+      // Autoplay bloqueado — usuário pode tocar pelo botão
     }
   });
 
@@ -336,9 +418,9 @@
 
     document.title = `${lady.title} — ${event.title}`;
 
-    const envelopeInvite = $(".envelope-invite");
-    if (envelopeInvite) {
-      envelopeInvite.textContent = `Correspondência para ${lady.title}`;
+    const hint = $("#invite-hint");
+    if (hint) {
+      hint.textContent = `Correspondência para ${lady.title} — toque no lacre`;
     }
   }
 

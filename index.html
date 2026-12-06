@@ -12,28 +12,32 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Envelope / capa -->
-  <div class="envelope" id="envelope" role="dialog" aria-label="Abrir convite">
-    <div class="envelope-card">
-      <div class="seal" aria-hidden="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
+  <!-- Capa: mesma estrutura da plataforma — arte contínua + lacre transparente -->
+  <div class="invite-welcome" id="envelope" role="dialog" aria-label="Capa do convite">
+    <div class="invite-cover">
+      <div class="invite-cover__liner" aria-hidden="true"></div>
+      <div
+        class="invite-cover__body"
+        style="background-image: url('assets/cover.webp')"
+        role="img"
+        aria-label="Arte do convite Jantar e Fofoca"
+      ></div>
+      <div class="invite-cover__flap" aria-hidden="true">
+        <div
+          class="invite-cover__flap-art"
+          style="background-image: url('assets/cover.webp')"
+        ></div>
       </div>
-      <h1 class="envelope-title">
-        <span data-bind="title-line1">Jantar</span>
-        <span class="amp">&amp;</span>
-        <span data-bind="title-line2">Fofoca</span>
-      </h1>
-      <div class="ornament" aria-hidden="true">
-        <span></span>
-        <small>❦</small>
-        <span></span>
-      </div>
-      <p class="envelope-date" data-bind="full-date">14 de março de 2027</p>
-      <p class="envelope-invite">Uma correspondência especial</p>
-      <button type="button" class="btn-open" id="btn-open">Abrir</button>
+      <div
+        class="invite-cover__face"
+        style="background-image: url('assets/cover.webp')"
+        aria-hidden="true"
+      ></div>
+      <button type="button" class="invite-seal" id="btn-open" aria-label="Abrir convite">
+        <span class="invite-seal__hit" aria-hidden="true"></span>
+      </button>
     </div>
+    <p class="invite-hint" id="invite-hint">Toque no lacre para abrir</p>
   </div>
 
   <div class="invite-shell" id="invite-shell">
@@ -133,20 +137,15 @@
         <p class="muted" style="max-width:26rem;margin:0 auto 1.5rem;">
           Anos de amizade, um jantar especial e conversas que não acabam. Este é o nosso ritual anual.
         </p>
-        <div class="collage">
-          <figure class="collage-item collage-tall">
-            <img src="assets/momentos/01.png" alt="Senhorinhas no café com bolo" loading="lazy">
-          </figure>
-          <figure class="collage-item">
-            <img src="assets/momentos/02.png" alt="Trio de senhorinhas no espelho" loading="lazy">
-          </figure>
-          <figure class="collage-item">
-            <img src="assets/momentos/04.png" alt="Senhorinhas juntas na loja" loading="lazy">
-          </figure>
-          <figure class="collage-item collage-wide">
-            <img src="assets/momentos/03.png" alt="Senhorinhas no jantar" loading="lazy">
-          </figure>
-        </div>
+        <figure class="moment-featured">
+          <img
+            src="assets/momentos/destaque.webp"
+            alt="As senhorinhas reunidas no jantar — retrato da temporada"
+            width="1024"
+            height="571"
+            loading="lazy"
+          >
+        </figure>
       </section>
 
       <img class="divider-art" src="assets/hoa-ngang.webp" alt="" aria-hidden="true">
@@ -223,12 +222,41 @@
     </main>
   </div>
 
-  <button type="button" class="music-btn" id="music-btn" aria-label="Tocar música" aria-pressed="false" hidden>
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-      <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
-    </svg>
-  </button>
-  <audio id="bg-music" loop preload="none" src=""></audio>
+  <div class="invite-fabs" id="invite-fabs" hidden>
+    <button
+      type="button"
+      class="fab-btn"
+      id="scroll-btn"
+      title="Auto rolagem"
+      aria-label="Ligar ou desligar auto rolagem"
+      aria-pressed="false"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+        <path d="M12 5v12.5M7.5 13.5 12 18l4.5-4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="fab-btn"
+      id="music-btn"
+      title="Música"
+      aria-label="Ligar ou desligar música"
+      aria-pressed="false"
+    >
+      <svg class="fab-icon-on" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+        <path d="M9.5 18.5V7.25l9-1.5V16" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="7.75" cy="18.5" r="1.85" stroke="currentColor" stroke-width="1.25"/>
+        <circle cx="16.25" cy="16" r="1.85" stroke="currentColor" stroke-width="1.25"/>
+      </svg>
+      <svg class="fab-icon-off" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" hidden>
+        <path d="M9.5 18.5V7.25l9-1.5V16" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="7.75" cy="18.5" r="1.85" stroke="currentColor" stroke-width="1.25"/>
+        <circle cx="16.25" cy="16" r="1.85" stroke="currentColor" stroke-width="1.25"/>
+        <path d="M5.5 5.5 18.5 18.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <audio id="bg-music" loop preload="auto" src="assets/musica.mp3"></audio>
 
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
