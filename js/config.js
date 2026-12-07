@@ -22,15 +22,15 @@ window.EVENT = {
     { slug: "ana-paula", name: "Ana Paula", title: "Lady Ana Paula" },
     { slug: "karla", name: "Karla", title: "Lady Karla" },
   ],
-  // 22/12/2026 — terça-feira (Terça do Risoto)
-  dateISO: "2026-12-22T19:30:00-03:00",
+  // 08/12/2026 — terça-feira (Terça do Risoto)
+  dateISO: "2026-12-08T19:30:00-03:00",
   timeDisplay: "19:30",
   weekday: "TERÇA",
-  day: "22",
+  day: "08",
   month: "DEZEMBRO",
   year: "2026",
   venueName: "Très Riche Restaurante & Gelateria",
-  venueAddress: "Av. Pres. Juscelino K. de Oliveira, 1187 — Zona 02",
+  venueAddress: "Av. Pres. Juscelino K. de Oliveira, 1187 — Zona\u00A002",
   venueCity: "Maringá - PR, 87010-440",
   mapsQuery:
     "Très Riche Restaurante, Av. Pres. Juscelino K. de Oliveira, 1187, Maringá, PR",
