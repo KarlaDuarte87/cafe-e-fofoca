@@ -696,18 +696,20 @@ textarea {
   align-items: center;
   gap: 0.75rem;
   margin: 1.5rem 0;
+  width: 100%;
 }
 
 .date-block .time {
   font-size: clamp(1.35rem, 4vw, 1.85rem);
+  text-align: center;
 }
 
 .date-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
   align-items: center;
-  gap: 0.65rem 1rem;
+  column-gap: 0.7rem;
+  width: min(100%, 22rem);
   color: var(--ink);
 }
 
@@ -716,20 +718,29 @@ textarea {
   letter-spacing: 0.04em;
 }
 
+.date-row__weekday {
+  justify-self: end;
+  text-align: right;
+  white-space: nowrap;
+}
+
 .date-row .sep {
   opacity: 0.4;
   font-size: 1.5rem;
+  line-height: 1;
 }
 
 .date-row .day {
   font-size: clamp(1.85rem, 6vw, 2.5rem);
   line-height: 1;
+  text-align: center;
 }
 
 .date-row__month-year {
   display: inline-flex;
   align-items: baseline;
   gap: 0.45rem;
+  justify-self: start;
   white-space: nowrap;
 }
 
